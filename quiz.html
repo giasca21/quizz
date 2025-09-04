@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz 24 Domande</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      text-align: center;
+      padding: 30px;
+    }
+    .quiz-container {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      display: inline-block;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      max-width: 600px;
+    }
+    .question {
+      font-size: 20px;
+      margin-bottom: 15px;
+    }
+    .btn {
+      display: block;
+      margin: 8px auto;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #3498db;
+      color: #fff;
+      cursor: pointer;
+      width: 250px;
+      text-align: center;
+    }
+    .btn:hover { background: #2980b9; }
+    .feedback {
+      margin: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <div id="quiz"></div>
+    <div id="feedback" class="feedback"></div>
+    <button id="nextBtn" class="btn" style="display:none;">Prossima domanda</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+     const quizData = [
+      { question: "COSA SONO GLI ALGINATI", answers: ["un materiale irreversibile per le impronte di alta precisione", "un materiale irreversibile per la presa della prima impronta e degli antagonisti", "un materiale termoplastico per la presa delle impronte ", "un idrocolloide  reversibile"], correct: 1 },
+      { question: "MISCELARE SOTTOVUOTO GESSI E RIVESTIMENTI SERVE A", answers: ["economizzare", "ridurre i tempi di lavorazione", "evitare le formazione di bolle d'aria", "accelerare i tempi di presa"], correct: 2 },
+      { question: "COSA SI INTENDE PER OCCLUSIONE", answers: ["la distanza che intercorre tra il mascellare superiore e l’inferiore", "il rapporto di articolazione nella massima intercuspidazione tra le due arcate", "il rapporto tra i modelli inferiori e quelli superiori", "il rapporto tra il primo molare superiore ed il primo molare inferiore"], correct: 1 },
+      { question: "L’ELASTICITÀ DI UN MATERIALE DA IMPRONTA È", answers: ["la capacità di un materiale di assorbire molta acqua", "la capacità di un materiale di perdere acqua", "la capacità di ritornare alla posizione iniziale dopo il superamento dei sottosquadri", "la capacità di un materiale di deformarsi uniformemente durante la presa"], correct: 2 },
+      { question: "ENTRO QUANTO TEMPO DEVONO ESSERE COLATE LE IMPRONTE IN ALGINATO?", answers: ["nel più breve tempo possibile", "entro le 12 ore", "entro le 24 ore", "entro le 48 ore"], correct: 0 },
+      { question: "COS’E’ IL TITOLO DELLA LEGA AUREA?", answers: ["il rapporto tra il peso dell’oro fino ed il peso totale della lega stessa", "il rapporto tra il peso dell’oro fino e il rame contenuto in essa", "il rapporto tra l’argento ed il rame contenuti nella lega e l’oro fino", "il quantitativo di oro fino contenuto in una lega"], correct: 3 },
+      { question: "A COSA SERVONO I MATERIALI DA IMPRONTA?", answers: ["materiali per la produzione di protesi dentarie", "materiali per lo sviluppo di modelli in gesso", "la riproduzione in negativo della forma dei denti e del tessuto orale", "la riproduzione della protesi del paziente"], correct: 2 },
+      { question: "LA CUSPIDE PIÙ GRANDE DEL 16 SI TROVA NELLA ZONA:", answers: ["Distopalatale", "Mesiopalatale", "Mesiolinguale", "Distolinguale"], correct: 1 },
+      { question: "QUALE DENTE INTENDI PER 35", answers: ["Primo premolare superiore destro", "Secondo premolare inferiore sinistro", "Secondo premolare inferiore destro", "Terzo molare superiore destro"], correct: 1 },
+      { question: "L’ELEMENTO PIÙ SEMPLICE  DI UN MODELLO CHE DISTINGUE LA PORZIONE MASCELLARE DA QUELLA MANDIBOLARE È:", answers: ["La volta palatina", "La presenza del terzo molare", "I frenuli", "Numero maggiore di molari del superiore"], correct: 0 },
+      { question: "IN UNA DENTATURA NORMALE IN MASSIMA INTERCUSPIDAZIONE:", answers: ["le cuspidi palatine dell’arcata mascellare entrano in contatto con le fosse e le creste antagoniste", "le cuspidi vestibolari dell’arcata mascellare entrano in contatto con le fosse e le creste antagoniste", "le cuspidi linguali dell’arcata mandibolare entrano in contatto con le creste e le fosse antagoniste", "le cuspidi vestibolari dell’arcata mandibolare entrano in contatto con le cuspidi palatine  dell’arcata mascellare"], correct: 0 },
+      { question: "IL COLLETTO ANATOMICO", answers: ["Distingue la parte mesiale dalla distale", "Divide le cuspidi vestibolari dalle palatali", "Divide la radice dalla corona", "Distingue il margine incisivo dei denti"], correct: 2 },
+      { question: "A COSA SERVONO LE CERE DA REGISTRAZIONE?", answers: ["A registrare i rapporti d'occlusione.", "A delimitare le zone di sottosquadro.", "Per la costruzione degli intarsi."], correct: 0 },
+      { question: "QUALE È LA CUSPIDE DI TAGLIO DEL PRIMO PREMOLARE INFERIORE.", answers: ["la cuspide linguale", "la cuspide vestibolare", "non presenta la cuspide di taglio"], correct: 0 },
+      { question: "IL TUBERCOLO DI CARABELLI È RISCONTRABILE SUL:", answers: ["Primo molare superiore", "Primo molare inferiore", "Secondo molare superiore", "Terzo molare superiore"], correct: 0 },
+      { question: "IL DIAMETRO MESIO-DISTALE DELL'INCISIVO CENTRALE INFERIORE È", answers: ["Più piccolo del laterale", "Più grande del laterale", "Uguale al laterale", "La metà del laterale"], correct: 0 },
+      { question: "COS'È L'OVERJET?", answers: ["E’ la distanza verticale tra i margini incisali dei denti anteriori Sup. ed Inf.", "E’ la distanza orizzontale tra i margini incisali dei denti anteriori Sup. ed Inf", "E’ un aereo da guerra"], correct: 1 },
+      { question: "COS’È UN ARTICOLATORE?", answers: ["uno strumento indispensabile per l’odontotecnico", "uno strumento che riproduce la forma della bocca", "uno strumento che riproduce i movimenti della mandibola", "uno strumento che riproduce la dinamica dei movimenti mandibolari e il rapporto di  occlusione che intercorre tra le due arcate dentarie"], correct: 3 },
+      { question: "QUANTE CRESTE TRIANGOLARI, VI SONO IN UN 2°PREMOLARE INF.", answers: ["Una cresta triangolare, nella cuspide vestibolare", "Due creste triangolari, nella cuspide vestibolare più cuspide linguale", "Tre creste triangolari, nella cuspide vestibolare, più le creste triangolari delle cuspidi mesio e disto linguale", "Polpa e periodonto"], correct: 2 },
+      { question: "LE SUPERFICI D'APPOGGIO DEI DENTI POSTERIORI, SONO COSTITUITE  DALLE CUSPIDI DI STAMPO. QUALI SONO?", answers: ["Cuspidi vestibolari Sup. e linguali Inf", "Cuspidi vestibolari Inf. e palatali Sup.", "Altri"], correct: 1 },
+      { question: "NEGLI ARTICOLATORI A VALORI SEMI-INDIVIDUALI DI TIPO ARCON  DOVE SONO I CONDILI (OLIVE CONDILARI) ", answers: ["Sono posizionati nel braccio inferiore dello strumento", "Sono posizionati ai lati della parte superiore dello strumento", "Sono posizionati nella parte anteriore dell’articolatore", "Non sono presenti"], correct: 0 },
+      { question: "I  MOVIMENTI  DI  PROTUSIVA  E DI  LATERALITA’ IN UN ARTICOLATORE AVVENGONO COME IN NATURA", answers: ["vero", "falso"], correct: 1 },
+      { question: "A COSA SERVE L’ARCO FACCIALE ", answers: ["Permette di trasferire la posizione del mascellare superiore rispetto al cranio", "Permette di trasferire la posizione della mandibola rispetto al cranio", "Permette di trasferire l’occlusione", "Non serve in odontoiatria"], correct: 0 },
+      { question: "QUALI TIPO DI CERE SERVONO PER LA REGOLAZIONE DEGLI ARTICOLATORI SEMI-INDIVIDUALI", answers: ["Cera di centrica", "Cera di lateralità di sinistra", "Cera di lateralità di destra", "Cera di protusiva", "tutte"], correct: 4 }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const quizEl = document.getElementById("quiz");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultEl = document.getElementById("result");
+
+    // Funzione per mischiare array
+    function shuffle(array) {
+      return array.sort(() => Math.random() - 0.5);
+    }
+
+    // Mischio le domande all'inizio
+    const shuffledQuestions = shuffle([...quizData]);
+
+    function loadQuestion() {
+      feedbackEl.textContent = "";
+      nextBtn.style.display = "none";
+      const q = shuffledQuestions[currentQuestion];
+
+      // Mischio le risposte
+      const answersWithIndex = q.answers.map((a, i) => ({ text: a, index: i }));
+      const shuffledAnswers = shuffle(answersWithIndex);
+
+      quizEl.innerHTML = `
+        <div class="question">${q.question}</div>
+        ${shuffledAnswers.map((a, i) => 
+          `<button class="btn answerBtn" onclick="checkAnswer(${a.index})">${a.text}</button>`
+        ).join("")}
+      `;
+    }
+
+    function checkAnswer(answerIndex) {
+      const q = shuffledQuestions[currentQuestion];
+      if (answerIndex === q.correct) {
+        feedbackEl.textContent = "✅ Risposta corretta!";
+        score++;
+      } else {
+        const correctAnswerText = q.answers[q.correct];
+        feedbackEl.textContent = `❌ Risposta sbagliata! La risposta corretta era: "${correctAnswerText}"`;
+      }
+      nextBtn.style.display = "inline-block";
+      document.querySelectorAll(".answerBtn").forEach(btn => btn.disabled = true);
+    }
+
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < shuffledQuestions.length) {
+        loadQuestion();
+      } else {
+        quizEl.innerHTML = "";
+        feedbackEl.textContent = "";
+        nextBtn.style.display = "none";
+        resultEl.innerHTML = `<h2>Hai totalizzato ${score} punti su ${shuffledQuestions.length}!</h2>`;
+      }
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
